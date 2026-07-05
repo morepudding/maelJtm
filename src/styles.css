@@ -408,6 +408,7 @@ body.reduce-motion .worker-ship,
 body.reduce-motion .worker-ship::before,
 body.reduce-motion .planet-visual,
 body.reduce-motion .toast,
+body.reduce-motion .edge-signal-frontier::after,
 body.reduce-motion .setting-row input::before {
   animation: none !important;
   transition: none !important;
@@ -717,6 +718,17 @@ body.reduce-motion .setting-row input::before {
   }
 }
 
+@keyframes frontier-pulse {
+  from {
+    opacity: 0.68;
+    transform: scale(0.86);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.42);
+  }
+}
+
 .game-hud,
 .resource-hud,
 .status-hud,
@@ -820,7 +832,8 @@ body.reduce-motion .setting-row input::before {
 }
 
 .resource-card,
-.status-hud article {
+.status-hud article,
+.status-hud .status-action {
   display: grid;
   align-items: center;
   border: 1px solid var(--line);
@@ -879,11 +892,24 @@ body.reduce-motion .setting-row input::before {
   gap: 8px;
 }
 
-.status-hud article {
+.status-hud article,
+.status-hud .status-action {
   grid-template-columns: 25px minmax(42px, auto);
   gap: 7px;
   min-width: 96px;
   padding: 9px 10px;
+}
+
+.status-hud .status-action {
+  appearance: none;
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+}
+
+.status-hud .status-action:disabled {
+  cursor: not-allowed;
+  opacity: 0.48;
 }
 
 .status-hud svg {
@@ -897,6 +923,46 @@ body.reduce-motion .setting-row input::before {
   text-overflow: ellipsis;
   white-space: nowrap;
   font-size: 0.95rem;
+}
+
+.status-hud .status-action small {
+  grid-column: 2;
+  margin-top: -5px;
+  overflow: hidden;
+  color: var(--muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.58rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.navigator-command.ready {
+  border-color: rgba(95, 244, 168, 0.42);
+}
+
+.navigator-command.ready svg,
+.navigator-command.ready strong {
+  color: var(--ok);
+}
+
+.navigator-command.active {
+  border-color: rgba(246, 213, 95, 0.8);
+  background:
+    linear-gradient(180deg, rgba(246, 213, 95, 0.18), rgba(8, 13, 20, 0.72)),
+    var(--glass);
+  box-shadow:
+    0 0 0 1px rgba(246, 213, 95, 0.2),
+    0 14px 38px rgba(246, 213, 95, 0.12);
+}
+
+.navigator-command.active small {
+  color: var(--mineral);
+}
+
+.navigator-command.busy svg,
+.navigator-command.busy strong {
+  color: var(--mineral);
 }
 
 .planet-controls {
@@ -1071,6 +1137,33 @@ body.reduce-motion .setting-row input::before {
 
 .edge-signal-ready svg {
   color: var(--ok);
+}
+
+.edge-signal-frontier {
+  border-color: rgba(95, 244, 168, 0.7);
+  background:
+    radial-gradient(circle at 50% 42%, rgba(95, 244, 168, 0.24), transparent 60%),
+    linear-gradient(180deg, rgba(20, 42, 39, 0.9), rgba(6, 11, 16, 0.74)),
+    rgba(8, 13, 20, 0.78);
+  color: var(--ok);
+  box-shadow:
+    0 0 0 1px rgba(95, 244, 168, 0.18),
+    0 14px 34px rgba(95, 244, 168, 0.13),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.edge-signal-frontier::after {
+  content: "";
+  position: absolute;
+  inset: -7px;
+  border: 1px solid rgba(95, 244, 168, 0.4);
+  border-radius: 12px;
+  animation: frontier-pulse 1.6s ease-out infinite;
+  pointer-events: none;
+}
+
+.edge-signal-frontier small {
+  background: rgba(95, 244, 168, 0.96);
 }
 
 .edge-signal-busy,

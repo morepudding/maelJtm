@@ -2975,6 +2975,7 @@ async function startPhaser() {
 
 els.prevPlanet.addEventListener("click", () => changePlanet(-1));
 els.nextPlanet.addEventListener("click", () => changePlanet(1));
+els.navigatorCommand?.addEventListener("click", toggleNavigatorCommand);
 els.resetGame.addEventListener("click", resetGame);
 els.restartAfterDefeat?.addEventListener("click", resetGame);
 els.tabs.forEach((tab) => tab.addEventListener("click", () => setTab(tab.dataset.tab)));
