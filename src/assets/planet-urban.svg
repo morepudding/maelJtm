@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <clipPath id="disk"><circle cx="256" cy="256" r="212"/></clipPath>
+  <circle cx="256" cy="256" r="212" fill="#0c1118" stroke="#a891ff" stroke-width="4"/>
+  <g clip-path="url(#disk)" stroke-linecap="square">
+    <path d="M70 160h372M70 224h372M70 288h372M70 352h372M160 70v372M224 70v372M288 70v372M352 70v372" stroke="#2f4150" stroke-width="8"/>
+    <path d="M96 224h128v128h192M160 96v128M288 160v192M96 352h128" stroke="#f6d55f" stroke-width="10" opacity=".82"/>
+    <path d="M224 96h160v64H224zM128 256h64v64h-64zM320 288h96v96h-96z" fill="#39d6ff" opacity=".5"/>
+    <circle cx="256" cy="256" r="42" fill="#5ff4a8" opacity=".9"/>
+    <rect x="240" y="240" width="32" height="32" fill="#0c1118"/>
+  </g>
+  <circle cx="256" cy="256" r="212" fill="none" stroke="#f7fbff" stroke-width="2" opacity=".2"/>
+</svg>

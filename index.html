@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#080d14" />
+    <title>Empire Spatial</title>
+    <link rel="stylesheet" href="./src/styles.css" />
+  </head>
+  <body>
+    <section id="menuOverlay" class="menu-overlay active" aria-label="Menu du jeu">
+      <section id="mainMenu" class="menu-screen main-menu active" data-menu-screen="main" aria-label="Menu principal">
+        <div class="menu-hero">
+          <span class="menu-kicker">Frontiere Stellaire</span>
+          <h1>Frontiere Stellaire</h1>
+          <p>Choisissez une nouvelle campagne, reprenez la sauvegarde locale ou ajustez les parametres.</p>
+        </div>
+
+        <div class="menu-panel">
+          <div class="menu-actions">
+            <button id="newGameButton" class="menu-action primary" type="button">
+              <i data-lucide="sparkles" aria-hidden="true"></i>
+              <span>Nouvelle partie</span>
+            </button>
+            <button id="loadGameButton" class="menu-action" type="button">
+              <i data-lucide="folder-open" aria-hidden="true"></i>
+              <span>Charger la partie</span>
+            </button>
+            <button id="settingsButton" class="menu-action" type="button">
+              <i data-lucide="settings" aria-hidden="true"></i>
+              <span>Parametres</span>
+            </button>
+          </div>
+          <p id="saveSummary" class="save-summary">Aucune sauvegarde locale.</p>
+        </div>
+      </section>
+
+      <section id="campaignMenu" class="menu-screen" data-menu-screen="campaigns" aria-label="Selection de campagne">
+        <header class="menu-header">
+          <button class="menu-back" type="button" data-menu-back="main" aria-label="Retour au menu principal" title="Retour">
+            <i data-lucide="arrow-left" aria-hidden="true"></i>
+          </button>
+          <div>
+            <span class="menu-kicker">Nouvelle partie</span>
+            <h2>Choisir une campagne</h2>
+          </div>
+        </header>
+        <div id="campaignList" class="campaign-list"></div>
+      </section>
+
+      <section id="missionMenu" class="menu-screen" data-menu-screen="missions" aria-label="Selection de mission">
+        <header class="menu-header">
+          <button class="menu-back" type="button" data-menu-back="campaigns" aria-label="Retour aux campagnes" title="Retour">
+            <i data-lucide="arrow-left" aria-hidden="true"></i>
+          </button>
+          <div id="missionCampaignIntro"></div>
+        </header>
+        <div id="missionList" class="mission-list"></div>
+      </section>
+
+      <section id="settingsMenu" class="menu-screen" data-menu-screen="settings" aria-label="Parametres">
+        <header class="menu-header">
+          <button class="menu-back" type="button" data-menu-back="main" aria-label="Retour au menu principal" title="Retour">
+            <i data-lucide="arrow-left" aria-hidden="true"></i>
+          </button>
+          <div>
+            <span class="menu-kicker">Systeme</span>
+            <h2>Parametres</h2>
+          </div>
+        </header>
+        <div class="settings-list">
+          <label class="setting-row">
+            <span>
+              <strong>Effets reduits</strong>
+              <small>Diminue les animations de fond.</small>
+            </span>
+            <input id="motionToggle" type="checkbox" />
+          </label>
+          <label class="setting-row">
+            <span>
+              <strong>Paysage automatique</strong>
+              <small>Tente le plein ecran paysage sur mobile.</small>
+            </span>
+            <input id="landscapeToggle" type="checkbox" />
+          </label>
+          <button id="clearSaveButton" class="danger-action" type="button">
+            <i data-lucide="trash-2" aria-hidden="true"></i>
+            Effacer la sauvegarde
+          </button>
+        </div>
+      </section>
+    </section>
+
+    <aside class="orientation-guard" aria-label="Mode paysage requis">
+      <i data-lucide="screen-share" aria-hidden="true"></i>
+      <strong>Paysage requis</strong>
+      <p>Tournez le telephone pour jouer.</p>
+      <button id="landscapeButton" type="button">
+        <i data-lucide="maximize" aria-hidden="true"></i>
+        Plein ecran
+      </button>
+    </aside>
+
+    <div id="app" class="game-shell">
+      <main id="phaserStage" class="game-stage phaser-stage" aria-label="Vue planetaire"></main>
+
+      <header class="game-hud" aria-label="Planete selectionnee">
+        <div class="title-block">
+          <span class="game-name">Frontiere Stellaire</span>
+          <h1 id="planetName">Asterion</h1>
+          <p><span id="planetType">Monde capital</span> / <span id="traitReadout">Capitale fertile</span></p>
+        </div>
+        <button class="icon-button" id="resetGame" type="button" aria-label="Recommencer la partie" title="Recommencer">
+          <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+        </button>
+      </header>
+
+      <section class="resource-hud" aria-label="Ressources">
+        <article class="resource-card gas-card" aria-label="Gaz">
+          <i data-lucide="flame" aria-hidden="true"></i>
+          <strong id="gasValue">0</strong>
+          <small id="gasRate">+0/s</small>
+        </article>
+        <article class="resource-card mineral-card" aria-label="Minerai">
+          <i data-lucide="gem" aria-hidden="true"></i>
+          <strong id="mineralValue">0</strong>
+          <small id="mineralRate">+0/s</small>
+        </article>
+        <article class="resource-card credit-card" aria-label="Argent">
+          <i data-lucide="coins" aria-hidden="true"></i>
+          <strong id="creditValue">0</strong>
+          <small id="creditRate">+0/s</small>
+        </article>
+      </section>
+
+      <section id="crisisHud" class="crisis-hud" aria-label="Alertes economiques"></section>
+
+      <section class="planet-controls" aria-label="Navigation entre planetes">
+        <button class="icon-button" id="prevPlanet" type="button" aria-label="Planete precedente" title="Planete precedente">
+          <i data-lucide="chevron-left" aria-hidden="true"></i>
+        </button>
+        <nav id="planetRail" class="planet-rail" aria-label="Planetes decouvertes"></nav>
+        <button class="icon-button" id="nextPlanet" type="button" aria-label="Planete suivante" title="Planete suivante">
+          <i data-lucide="chevron-right" aria-hidden="true"></i>
+        </button>
+      </section>
+
+      <nav id="planetEdgeAlerts" class="planet-edge-alerts" aria-label="Signaux des autres planetes"></nav>
+
+      <section class="status-hud" aria-label="Etat de l'empire">
+        <article aria-label="Emplacements de batiments">
+          <i data-lucide="blocks" aria-hidden="true"></i>
+          <strong id="slotReadout">1/4</strong>
+        </article>
+        <article aria-label="Population">
+          <i data-lucide="users" aria-hidden="true"></i>
+          <strong id="populationReadout">3/6</strong>
+        </article>
+        <article aria-label="Bonheur">
+          <i data-lucide="heart" aria-hidden="true"></i>
+          <strong id="happinessReadout">62%</strong>
+        </article>
+        <article aria-label="Ouvriers">
+          <i data-lucide="bot" aria-hidden="true"></i>
+          <strong id="workerReadout">3</strong>
+        </article>
+        <button id="navigatorCommand" class="status-action navigator-command" type="button" aria-label="Selectionner un navigateur" title="Selectionner un navigateur">
+          <i data-lucide="send" aria-hidden="true"></i>
+          <strong id="navigatorReadout">0</strong>
+          <small id="navigatorModeLabel">Aucun</small>
+        </button>
+      </section>
+
+      <section id="commandSheet" class="command-sheet panel" aria-label="Commandes">
+        <section id="buildTab" class="tab-panel active" role="tabpanel">
+          <div class="section-heading">
+            <h2><i data-lucide="hammer" aria-hidden="true"></i> Constructions</h2>
+            <p id="buildHint">Chaque slot autour de la planete peut recevoir un batiment.</p>
+          </div>
+          <div id="buildOptions" class="action-list"></div>
+        </section>
+
+        <section id="fleetTab" class="tab-panel" role="tabpanel">
+          <div class="section-heading">
+            <h2><i data-lucide="rocket" aria-hidden="true"></i> Flotte</h2>
+            <p>Les ouvriers libres restent en orbite. Le bonheur accelere les renforts.</p>
+          </div>
+          <div class="progress-card">
+            <div>
+              <span><i data-lucide="bot" aria-hidden="true"></i> Prochain ouvrier</span>
+              <strong id="workerTimer">--</strong>
+            </div>
+            <progress id="workerProgress" value="0" max="1"></progress>
+          </div>
+          <div id="fleetActions" class="action-list"></div>
+        </section>
+
+        <section id="mapTab" class="tab-panel" role="tabpanel">
+          <div class="section-heading">
+            <h2><i data-lucide="radar" aria-hidden="true"></i> Brouillard</h2>
+            <p>Explorez un secteur limitrophe pour reveler une nouvelle planete.</p>
+          </div>
+          <div id="mapGrid" class="map-grid" aria-label="Carte des secteurs"></div>
+          <div id="explorationList" class="action-list"></div>
+        </section>
+      </section>
+
+      <nav class="action-dock tabs" role="tablist" aria-label="Commandes principales">
+        <button class="tab active" type="button" data-tab="build" role="tab" aria-selected="true" title="Construire">
+          <i data-lucide="hammer" aria-hidden="true"></i>
+          <span>Construire</span>
+        </button>
+        <button class="tab" type="button" data-tab="fleet" role="tab" aria-selected="false" title="Flotte">
+          <i data-lucide="rocket" aria-hidden="true"></i>
+          <span>Flotte</span>
+        </button>
+        <button class="tab" type="button" data-tab="map" role="tab" aria-selected="false" title="Carte">
+          <i data-lucide="radar" aria-hidden="true"></i>
+          <span>Carte</span>
+        </button>
+      </nav>
+
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+      <section id="gameOverOverlay" class="game-over-overlay" aria-live="assertive" aria-label="Fin de partie">
+        <article class="game-over-panel">
+          <span class="menu-kicker">Defaite</span>
+          <h2 id="gameOverTitle">Colonie perdue</h2>
+          <p id="gameOverReason">La colonie n'a plus de gaz.</p>
+          <button class="menu-action primary" id="restartAfterDefeat" type="button">
+            <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+            <span>Recommencer</span>
+          </button>
+        </article>
+      </section>
+    </div>
+
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+    <script type="module" src="./src/game.js"></script>
+  </body>
+</html>

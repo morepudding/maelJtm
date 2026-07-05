@@ -1,0 +1,7 @@
+.vercel
+dist
+node_modules
+.agents
+.codex
+*.log
+vite-dev*.log

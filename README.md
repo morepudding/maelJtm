@@ -1,0 +1,39 @@
+# Frontiere Stellaire
+
+Prototype mobile-first d'un jeu de gestion d'empire spatial.
+
+## Lancer en local
+
+```powershell
+npm run dev
+```
+
+Puis ouvrir `http://localhost:5173`.
+
+## Build de production
+
+```powershell
+npm run build
+npm run preview
+```
+
+La preview sert le contenu compile dans `dist` sur `http://localhost:4173`.
+
+## Boucle de jeu actuelle
+
+- Une seule planete visible et geree a la fois.
+- Depart avec une base orbitale, 3 ouvriers, du gaz, du minerai et un peu d'argent.
+- Les ouvriers produisent passivement un peu de gaz et construisent les batiments.
+- Les planetes ont 3 ou 4 emplacements de batiments.
+- Certains batiments dependent du type de planete, notamment la raffinerie de gaz.
+- L'ecole de navigation forme des navigateurs.
+- Les navigateurs explorent les secteurs limitrophes caches par le brouillard.
+- Les colonies spatiales augmentent la population maximale.
+- Le bonheur depend des besoins en gaz/minerai et des batiments civils, puis accelere l'arrivee des ouvriers.
+
+## Stack
+
+- Phaser 3 pour la scene jouable, le rendu spatial, les animations et l'horloge de jeu.
+- HTML/CSS pour les panneaux de gestion, menus, HUD et controles tactiles.
+- Vite pour le dev server, le build optimise et le decoupage du chunk Phaser.
+- Vercel en deploiement statique depuis `dist`.
